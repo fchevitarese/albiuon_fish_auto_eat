@@ -21,9 +21,9 @@ FISH_PER_CYCLE = 8  # How many fish caught per cycle (adjust if needed)
 # Eating configuration (every 30 minutes)
 EAT_INTERVAL = 30 * 60  # 30 minutes in seconds
 EAT_POSITION_1_X = 1581  # First click position for eating
-EAT_POSITION_1_Y = 535   # First click position for eating
-EAT_POSITION_2_X = 786   # Second click position for eating
-EAT_POSITION_2_Y = 388   # Second click position for eating
+EAT_POSITION_1_Y = 535  # First click position for eating
+EAT_POSITION_2_X = 786  # Second click position for eating
+EAT_POSITION_2_Y = 388  # Second click position for eating
 EAT_WAIT = 1  # Seconds to wait between eating clicks
 EAT_RESUME_WAIT = 2  # Seconds to wait before resuming fishing
 
@@ -124,33 +124,33 @@ def perform_eating_sequence():
     from pynput.mouse import Button, Controller as MouseController
 
     mouse = MouseController()
-    
+
     print("\n" + "🍖" * 30)
     print("⏰ TIME TO EAT! (30 minutes passed)")
     print("🍖" * 30)
-    
+
     # First click
     print(f"Step 1: Left-clicking at ({EAT_POSITION_1_X}, {EAT_POSITION_1_Y})...")
     mouse.position = (EAT_POSITION_1_X, EAT_POSITION_1_Y)
     time.sleep(0.2)
     mouse.click(Button.left, 1)
     print("  ✓ First click done")
-    
+
     # Wait
     print(f"Waiting {EAT_WAIT} second(s)...")
     time.sleep(EAT_WAIT)
-    
+
     # Second click
     print(f"Step 2: Left-clicking at ({EAT_POSITION_2_X}, {EAT_POSITION_2_Y})...")
     mouse.position = (EAT_POSITION_2_X, EAT_POSITION_2_Y)
     time.sleep(0.2)
     mouse.click(Button.left, 1)
     print("  ✓ Second click done")
-    
+
     # Wait before resuming fishing
     print(f"Waiting {EAT_RESUME_WAIT} seconds before resuming fishing...")
     time.sleep(EAT_RESUME_WAIT)
-    
+
     print("🍖 Eating complete! Resuming fishing...\n")
 
 
@@ -161,7 +161,7 @@ def run_automation(test_mode=False, max_fish=None):
     Eats every 30 minutes
     """
     from pynput import keyboard as kb
-    
+
     # Use provided max_fish or default from config
     fish_limit = max_fish if max_fish is not None else MAX_FISH
 
@@ -224,16 +224,19 @@ def run_automation(test_mode=False, max_fish=None):
             if not test_mode and (current_time - last_eat_time) >= EAT_INTERVAL:
                 perform_eating_sequence()
                 last_eat_time = current_time
-            
+
             cycle_count += 1
             total_fish += FISH_PER_CYCLE
-            
+
             # Calculate elapsed time
             elapsed_seconds = int(current_time - start_time)
             elapsed_minutes = elapsed_seconds // 60
-            
+
             print(f"\n{'='*60}")
-            print(f"CYCLE #{cycle_count} | Fish: {total_fish}/{fish_limit} | Time: {elapsed_minutes}m")
+            print(
+                f"CYCLE #{cycle_count} | Fish: {total_fish}/{fish_limit} | "
+                f"Time: {elapsed_minutes}m"
+            )
             print(f"{'='*60}")
 
             if should_stop:
@@ -250,18 +253,18 @@ def run_automation(test_mode=False, max_fish=None):
                 print(f"  Press #{i}/{press_count} - Pressing '2'...")
 
                 if send_key_applescript("2"):
-                    print(f"    ✓ Key '2' sent")
+                    print("    ✓ Key '2' sent")
                 else:
-                    print(f"    ✗ Failed to send key '2'")
+                    print("    ✗ Failed to send key '2'")
 
                 # On the last press, do the right click
                 if i == press_count:
                     time.sleep(0.2)
                     print(f"  → Right-clicking at ({TARGET_X}, {TARGET_Y})...")
                     if send_right_click_applescript(TARGET_X, TARGET_Y):
-                        print(f"    ✓ Right-click executed")
+                        print("    ✓ Right-click executed")
                     else:
-                        print(f"    ✗ Right-click failed")
+                        print("    ✗ Right-click failed")
 
                 time.sleep(PRESS_INTERVAL)
 
@@ -284,7 +287,7 @@ def run_automation(test_mode=False, max_fish=None):
         print("\n\n🛑 Interrupted by user (Ctrl+C)")
     finally:
         listener.stop()
-        
+
         # Calculate total time
         end_time = time.time()
         total_seconds = int(end_time - start_time)
@@ -292,12 +295,12 @@ def run_automation(test_mode=False, max_fish=None):
         remaining_seconds = total_seconds % 60
         hours = total_minutes // 60
         minutes = total_minutes % 60
-        
+
         # Calculate average time per cycle
         avg_seconds_per_cycle = total_seconds / cycle_count if cycle_count > 0 else 0
-        
+
         print(f"\n{'='*60}")
-        print(f"📊 FISHING SESSION SUMMARY")
+        print("📊 FISHING SESSION SUMMARY")
         print(f"{'='*60}")
         print(f"Cycles completed: {cycle_count}")
         print(f"Total fish caught: {total_fish}/{fish_limit}")
@@ -339,7 +342,7 @@ def main():
         else:
             max_fish = MAX_FISH
             print(f"Target: {max_fish} fish (default)")
-        
+
         print(f"Current target coordinates: X={TARGET_X}, Y={TARGET_Y}")
         print("Run with '--discover' flag to find coordinates")
         print("Run with '--test' flag to test with just one cycle")
