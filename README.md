@@ -21,6 +21,7 @@ python automato.py --discover
 ```
 
 Move your mouse to the desired position in your game and press `SPACE` to capture the coordinates (or press `ESC` to quit).
+Those coordinates are the fish coordinates in your inventory. Remember that your inventory have to be open all the time so we can keep filling the pile of fishes.
 
 ### Step 2: Update Coordinates
 Edit `automato.py` and update these lines with your captured coordinates:
